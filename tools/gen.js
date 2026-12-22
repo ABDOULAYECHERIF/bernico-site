@@ -6,9 +6,14 @@
  * The generated files are ordinary src pages — build.sh turns them into the
  * final HTML. Edit models.json for data, edit this file for layout.
  *
+ * models.json itself is generated — see tools/from-excel.py.
+ *
  * Model states this understands:
- *   racingName   the competition name of a hull that is sold in both trims
- *                (F3 / F3 Xtreme, VC35 / VC35 R, Leverage / P1 Racing)
+ *   trims        {racing, leisure} labels for a hull sold in both trims; the
+ *                spec table then carries a toggle
+ *   specNote     a caveat the yard itself raised about the figures
+ *   options      the client's own option list, printed as a section
+ *   isNew        badge the hero "New model"
  *   pending      we have the name and nothing else yet — the page stays short
  *                rather than padded out with copy nobody has confirmed
  *   comingSoon   announced, not yet in build; no spec table
@@ -37,9 +42,13 @@ function family(m) {
 }
 
 function specRows(rows) {
-  return rows.map(r =>
-    `        <div class="spec__r"><span class="spec__k">${esc(r.k)}</span><span class="spec__v t-num">${esc(r.v)}</span></div>`
-  ).join("\n");
+  // The numeric face is for figures. An engine range is a sentence and reads
+  // badly in it, so anything long or wordy is set in the body face.
+  return rows.map(r => {
+    const prose = r.v.length > 22 || /[a-z]{4,}\s+[a-z]{4,}/.test(r.v);
+    const cls = prose ? "spec__v spec__v--txt" : "spec__v t-num";
+    return `        <div class="spec__r"><span class="spec__k">${esc(r.k)}</span><span class="${cls}">${esc(r.v)}</span></div>`;
+  }).join("\n");
 }
 
 /* Split a spec list into two columns so the table reads as a pair of blocks. */
@@ -76,8 +85,8 @@ function specSection(m) {
   const dual = !!(m.specs.racing && m.specs.leisure);
   let inner;
   if (dual) {
-    const raceLabel = m.racingName ? esc(m.racingName) : "Racing trim";
-    const leisureLabel = m.racingName ? esc(m.name) : "Leisure trim";
+    const raceLabel = esc((m.trims && m.trims.racing) || "Racing trim");
+    const leisureLabel = esc((m.trims && m.trims.leisure) || "Leisure trim");
     inner = `      <div class="tog" data-tog role="tablist" aria-label="Specification trim">
         <button class="on" type="button" data-trim="racing">${raceLabel}</button>
         <button type="button" data-trim="leisure">${leisureLabel}</button>
@@ -89,8 +98,11 @@ ${specTable(m.specs.leisure, ' data-trim="leisure" hidden')}`;
     inner = specTable(m.specs.single);
   }
 
-  const note = m.provisional
-    ? `\n      <p class="t-small mt3">Provisional specification — figures to be confirmed.</p>`
+  const lines = [];
+  if (m.provisional) lines.push("Provisional specification — figures to be confirmed.");
+  if (m.specNote) lines.push(m.specNote);
+  const note = lines.length
+    ? `\n      <p class="t-small mt3">${esc(lines.join(" "))}</p>`
     : "";
 
   return `<!-- Specifications -->
@@ -155,6 +167,35 @@ ${ARROWS}
     <div class="rail__t">
 ${shots}
     </div>
+  </div>
+</section>
+`;
+}
+
+/* The option list exactly as the yard gave it. Printed only where there is
+ * one — a model whose options are still unconfirmed shows nothing rather
+ * than an empty heading. */
+function optionsSection(m) {
+  if (!m.options || !m.options.length) return "";
+  const items = m.options.map((o, i) =>
+    `        <li class="opt__i" data-r style="--i:${i % 6}">${esc(o)}</li>`
+  ).join("\n");
+
+  return `
+<!-- Options -->
+<section class="sec--sm" id="options">
+  <div class="wrap wrap--wide">
+    <div class="bh">
+      <div>
+        <div class="t-lbl bh__lbl" data-r="fade">Specify it</div>
+        <h2 class="t-h2 bh__t" data-r style="--i:1">Options</h2>
+      </div>
+      <p class="t-small" data-r style="--i:2;max-width:34ch">Every boat is built to order.
+        Anything on this list can be specified with the yard.</p>
+    </div>
+    <ul class="opt">
+${items}
+    </ul>
   </div>
 </section>
 `;
@@ -244,16 +285,25 @@ ${features}
 /* A model we only have a name for gets a short, plain introduction rather
  * than three paragraphs of invented detail. */
 function introSection(m) {
-  const body = m.intro ? esc(m.intro) : (m.comingSoon
-    ? `The ${esc(m.name)} is in preparation at Willebroek. We will publish the photography and the figures as soon as the yard releases them — tell us if you would like to hear first.`
-    : `The ${esc(m.name)} is built the way every Bernico is built: laid up in composite by hand at Willebroek, on a running surface drawn from the boats we race. The full description and specification for this model are being finalised with the yard.`);
+  // intro is the client's own website copy, already split into paragraphs. A
+  // one-sentence model has it all in the tagline, so no paragraph follows.
+  const paras = Array.isArray(m.intro) ? m.intro.slice()
+    : m.intro ? [m.intro] : [];
+  if (!paras.length && !m.tagline) {
+    paras.push(m.comingSoon
+      ? `The ${esc(m.name)} is in preparation at Willebroek. We will publish the photography and the figures as soon as the yard releases them — tell us if you would like to hear first.`
+      : `The ${esc(m.name)} is built the way every Bernico is built: laid up in composite by hand at Willebroek, on a running surface drawn from the boats we race.`);
+  }
+  const body = paras.map((p, i) =>
+    `    <p class="t-body mt3" data-r style="--i:${i + 2};margin-inline:auto">${esc(p)}</p>`
+  ).join("\n");
 
   return `<!-- Intro -->
 <section class="sec" id="intro">
   <div class="wrap wrap--tight" style="text-align:center">
-    <div class="t-lbl" style="color:var(--ink-3)" data-r="fade">${esc(m.kicker)}</div>
+    <div class="t-lbl" style="color:var(--ink-3)" data-r="fade">${esc(m.category || m.kicker)}</div>
     <h2 class="t-h2 mt2" data-r style="--i:1">${esc(m.tagline)}</h2>
-    <p class="t-body mt3" data-r style="--i:2;margin-inline:auto">${body}</p>
+${body}
   </div>
 </section>`;
 }
@@ -265,7 +315,8 @@ function page(m) {
   ).join("\n");
 
   const badge = m.comingSoon ? ` <span class="t-lbl" style="opacity:.75">· Coming soon</span>`
-    : m.legacy ? ` <span class="t-lbl" style="opacity:.75">· Legacy</span>` : "";
+    : m.legacy ? ` <span class="t-lbl" style="opacity:.75">· Legacy</span>`
+    : m.isNew ? ` <span class="t-lbl" style="opacity:.75">· New model</span>` : "";
 
   const cta = m.comingSoon
     ? `      <a class="b b--light-fill" href="contact.html">Register your interest</a>`
@@ -304,7 +355,7 @@ ${statusNote(m)}${featureSection(m)}${filmSection(m)}${gallery(m)}
 </section>
 
 ${specSection(m)}
-
+${optionsSection(m)}
 ${related(m)}
 
 <section class="bnr bnr--flip">

@@ -6,7 +6,7 @@ A rebuild of the Bernico site in the visual language of ferrari.com.
 
 ```
 bernico-ferrari/
-  *.html          ← the 35 built pages. Open index.html directly, or deploy the folder as-is.
+  *.html          ← the 26 built pages. Open index.html directly, or deploy the folder as-is.
   css/ferrari.css ← the whole design system (one file)
   js/ferrari.js   ← the whole engine (one file, no dependencies)
   assets/         ← images, video, fonts
@@ -16,8 +16,10 @@ bernico-ferrari/
   src/            ← page bodies only (edit these)
   _partials/      ← shared <head>, header + menu, footer
   build.sh        ← inlines the partials into the built pages
-  tools/models.json ← the model data (specs, copy, photos)
-  tools/gen.js      ← regenerates the 26 model pages from that data
+  tools/from-excel.py ← Bernico's spec workbook → models.json
+  tools/models.json   ← the model data (GENERATED — do not hand-edit)
+  tools/gen.js        ← models.json → the 17 model pages
+  tools/gen-lists.js  ← models.json → the hub pages' generated regions
 ```
 
 The built `*.html` files at the root are plain, standalone HTML — no build step is
@@ -31,62 +33,129 @@ required to view or deploy them.
 
 ## The range
 
-Given by Nico Bertels on 3 November 2026. This supersedes every earlier list.
+From **`Bernico_modellen_en_details_v5.xlsx`**, sent by Bernico on 22 December 2026 and
+built by them from Nico's own `Bernico_modellen_website_v8.xlsx`. It supersedes every
+earlier list, including the one Nico wrote out in November.
+
+**17 hulls, 17 pages.**
 
 | | Models |
 |---|---|
-| **Racing** | F3 Xtreme · VC35 R · P1 Racing · F1TS · F1 & F2 Circuit *(coming soon)* |
-| **Leisure — rigid** | F3 · F2 · F1 · CCX · GTS · FTX S · FTX B · FTX 33 *(coming soon)* · Leverage · Leverage Quad · VC35 |
-| **Leisure — RIB** | R7 · RX8 *(render)* · RX10 · RX10 X · RXP 11 · RXP13 · RXP14 · B52 · B60 *(render)* |
-| **Legacy** | FTX 27 · FTX 27 R · 7.6 · 8 |
+| **Racing (7)** | Leverage 43 · FTX33 *(new)* · VC35 · FTX27 · F1 Xtreme · F2 Xtreme · F3 Xtreme |
+| **Leisure — rigid (8)** | Leverage 43 · Leverage 43 Quad · VC35 · FTX27 · F1 Xtreme S · CCX · F2 Xtreme S · F3 Xtreme |
+| **Leisure — RIB (8)** | RXP14 · RXP13 · RXP11 · RX10 · RX9 · RX8 · RX7,6 · RX7 |
 
-25 names, 22 pages. Three hulls are sold in both trims and have **one page with a
-trim toggle** rather than two near-identical pages:
+Six hulls are sold in **both trims** and have one page with a spec toggle. This is no
+longer an inference — the workbook carries a separate racing tab for each:
 
-| Leisure name | Racing name |
-|---|---|
-| F3 | F3 Xtreme |
-| VC35 | VC35 R |
-| Leverage | P1 Racing |
+| Page | Racing trim | Leisure trim |
+|---|---|---|
+| `leverage-43` | Leverage 43 | Leverage 43 |
+| `vc35` | VC35 | VC35 |
+| `ftx27` | FTX27 | FTX27 |
+| `f1-xtreme` | F1 Xtreme | F1 Xtreme S |
+| `f2-xtreme` | F2 Xtreme | F2 Xtreme S |
+| `f3-xtreme` | F3 Xtreme | F3 Xtreme |
 
-`racingName` in `models.json` carries the competition name; the racing listings and
-the spec toggle use it, the leisure listings use `name`.
+`trims` in `models.json` carries the two labels; the toggle, the racing listings and the
+leisure listings all read from it.
+
+### What changed on 22 December 2026
+
+- **Gone:** GTS, FTX S, FTX B, RX10 X, B52, B60, F1 & F2 Circuit, F1TS. None of them
+  appears anywhere in the workbook. Their pages are deleted.
+- **Back in the range:** FTX27 and RX7,6, which the November list had implied were
+  retired. There is no legacy section any more — nothing in the range is out of
+  production.
+- **New:** RX9 (missing from every earlier list) and FTX33 (a confirmed new race hull
+  with real figures, no longer a blank "coming soon" page).
+- **Renamed:** R7 → RX7 (the workbook says they are the same boat), Leverage → Leverage
+  43, F1/F2 → F1 Xtreme S / F2 Xtreme S, P1 Racing → Leverage 43 Racing, VC35 R → VC35.
+- **Speeds are km/h, not mph.** Every earlier figure on the site was in the wrong unit.
+- **The speed record is settled:** 166 km/h, Coniston 2009, **F2 Xtreme**, single
+  outboard V-hull class. Nico was right; the earlier F3-at-75.2-mph figure was wrong.
 
 ### Open questions for the client
 
-Three things are implied by his lists rather than stated, and all three are flagged
-in OCT HQ against the Bernico website rebuild:
+1. **Spelling of `RX7,6`.** Kept verbatim from the workbook. On an English and French
+   site `RX7.6` would read better — worth one line of confirmation.
+2. **FTX27 options.** The workbook marks its option list "to be confirmed", so the page
+   shows no options at all. Every other model has one.
+3. **The figures the workbook's own "Open punten" tab flags**, none of which are
+   resolved on their side: RX9 top speed missing; racing specs copied from the leisure
+   version and not yet re-checked; fuel-tank conflicts on F1 Xtreme Racing (350 vs 250 L),
+   F2 Xtreme Racing (160 vs 120 L), VC35 (400 vs 2×250 L) and RX7 (350 vs 250 L);
+   F3 Xtreme's 280 L flagged by them as a possible typo since it exceeds the longer F2's
+   160 L; VC35 length 11.38 m hull-only vs 10.49 m internally; and the "still holds the
+   world title" claim needing a check.
+4. **"Five boats racing / five boats elite"** on the home page. Still his wording, still
+   unexplained — the racing range is now seven boats.
+5. **French.** The workbook carries a full French translation of every field and every
+   website paragraph. Nothing on the site uses it yet.
 
-1. **Are the dual-trim pairings right?** F3/F3 Xtreme, VC35/VC35 R and
-   Leverage/P1 Racing are treated as one hull in two trims. If any pair is actually
-   two different boats, it needs splitting into two pages.
-2. **Are the dropped models retired?** F1 Xtreme, F2 Xtreme, FTX 27, FTX 27 R, the
-   7.6 and the 8 are not on his new lists. F1 Xtreme and F2 Xtreme were read as
-   renames to F1 and F2; the other four were moved to **Legacy**. Their pages are
-   kept so nothing 404s.
-3. **The speed record.** He writes "speed record with Bernico F2 Xtreme". The
-   Coniston Power Boat Records Week source credits the **F3 Xtreme** at 75.2 mph.
-   The home page now states his version, without a figure.
+### Renamed and deleted pages
 
-### Renamed pages
+Twenty pages were deleted and eleven created. **There are still no redirects** — the
+site is not live, so this is only a problem if any of these URLs has been shared.
 
-`f1-xtreme` → `f1` · `f2-xtreme` → `f2` · `ts-model` → `f1ts` ·
-`43-leverage` → `leverage` · `vc-35` → `vc35` · `rib-7` → `r7`
+## Updating from a new workbook
 
-The old files are deleted and every internal link was updated. **There are no
-redirects** — add them if any of these URLs has been shared.
+When Bernico sends the next version of the spreadsheet, the whole range rebuilds in
+three commands:
+
+```bash
+python tools/from-excel.py "D:/Bernico_modellen_en_details_v6.xlsx"
+node tools/gen.js --force && node tools/gen-lists.js && bash build.sh
+```
+
+| Script | What it owns |
+|---|---|
+| `tools/from-excel.py` | reads the workbook → writes `tools/models.json`. Also holds the editorial table: slugs, which photographs each model uses, and the cross-links. |
+| `tools/gen.js` | `models.json` → the 17 model pages in `src/` |
+| `tools/gen-lists.js` | `models.json` → the generated regions of the hub pages |
+| `build.sh` | `src/` + `_partials/` → the built pages at the root |
+
+**`tools/models.json` is generated. Do not hand-edit it** — re-run `from-excel.py`.
+
+### Rules `from-excel.py` enforces
+
+- **Only signed-off fields are published.** A row the workbook marks *Te bevestigen*
+  (to be confirmed) or *Ontbreekt* (missing) is dropped rather than printed as fact.
+  That currently removes CE category from every model and construction / ballast from
+  most of the RIBs. The values are in the workbook and can be switched on the moment
+  the yard confirms them.
+- **No unit conversion.** Metres, kilograms, litres and km/h exactly as stated.
+- **No invented copy.** Each tagline is the first sentence of the client's own website
+  text and each intro is the rest of it. One obvious typo (`stabilty`) and one spelling
+  inconsistency (`FTX 27` → `FTX27`) are corrected; both are listed explicitly in the
+  script.
+- **Caveats are carried through.** Where the workbook notes that a racing figure was
+  copied from the leisure version, the page prints that under its spec table.
+
+### Generated regions in the hub pages
+
+`gen-lists.js` fills what sits between markers and touches nothing else:
+
+| Marker | Page | Content |
+|---|---|---|
+| `<!--GEN:idx-racing-->` | `racing.html` | the racing index rows |
+| `<!--GEN:idx-rigid-->` | `leisure.html` | the rigid-hull rows |
+| `<!--GEN:idx-rib-->` | `leisure.html` | the RIB rows |
+| `<!--GEN:idx-all-->` | `models.html` | every boat, with filter attributes |
+| `<!--GEN:rail-range-->` | `index.html` | the home-page range rail |
+| `<!--GEN:opt-models-->` | `index.html`, `contact.html` | the enquiry form's model list |
+
+Counts, headings and prose around those regions are **not** generated — update them by
+hand when the range changes.
 
 ## Editing
 
-**Model copy and specs** → `tools/models.json`, then:
-
-```bash
-node tools/gen.js --force && bash build.sh
-```
+**Model copy and specs** → the workbook, then the three commands under
+"Updating from a new workbook" above. `models.json` is generated output.
 
 Without `--force`, gen.js skips files that already exist, so hand edits are safe.
 
-**Header, menu, footer** → `_partials/`, then `bash build.sh` — all 35 pages update.
+**Header, menu, footer** → `_partials/`, then `bash build.sh` — all 26 pages update.
 
 **Anything else** → `src/*.html`, then `bash build.sh`. Each src file starts with two
 comment lines that become the page title and meta description.
@@ -95,20 +164,27 @@ comment lines that become the page title and meta description.
 
 | Flag | Effect |
 |---|---|
-| `racingName` | competition name; drives the spec toggle and the racing listings |
+| `trims` | the two trim labels; drives the spec toggle and the listings |
+| `specNote` | a caveat the yard itself raised, printed under the spec table |
+| `options` | the yard's own option list, printed as its own section |
+| `isNew` | "New model" badge in the hero |
 | `pending` | name known, nothing else — a short page instead of invented copy |
 | `comingSoon` | "Coming soon" badge, no spec table, "Register your interest" CTA |
 | `render` | the page says the imagery is CGI, not a delivered boat |
-| `legacy` | "Legacy" badge, kept-for-owners CTA, listed under `models.html#legacy` |
+| `legacy` | "Legacy" badge and a kept-for-owners CTA. Nothing uses it now — no model in the current range is out of production. |
 | `gallery` | extra photographs, shown as a drag rail |
 | `img.placeholder` | the page says the photography is a stand-in |
 
-## Specifications are provisional
+## Specifications
 
-Only the **R7** carries real figures (7.46 m, 2.5 m, ±870 kg, 120 mph, 7 persons,
-150–300 L). Every other model is marked `"provisional": true` in `models.json`, which
-prints *"Provisional specification — figures to be confirmed"* under its spec table.
-Replace the `—` values with real ones and set the flag to `false` to remove that line.
+Every model now carries real figures from the workbook — length, beam, hull weight,
+fuel, engines, seats, top speed and what that speed was achieved with, plus
+construction, ballast and all-up weight where the yard has confirmed them. Nothing is
+marked provisional any more.
+
+What is **missing** is missing on purpose: see "Rules `from-excel.py` enforces" above.
+Six pages print a caveat the workbook itself raised (five race trims carried over from
+the leisure version, and RX9's unknown top speed).
 
 ## Photography
 
@@ -116,8 +192,8 @@ Real client photography exists for **three models only**:
 
 | Model | Folder | Shots |
 |---|---|---|
-| F1 | `assets/models/f1-xtreme/` | 15 |
-| Leverage / P1 Racing | `assets/models/43-leverage/` | 4 |
+| F1 Xtreme | `assets/models/f1-xtreme/` | 15 |
+| Leverage 43 | `assets/models/43-leverage/` | 4 |
 | RX10 | `assets/models/rx10/` | 12 |
 
 Every other model uses a stand-in from the original project, and its page says so.
