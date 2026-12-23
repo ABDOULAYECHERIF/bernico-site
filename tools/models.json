@@ -1102,6 +1102,10 @@
     "leisure": "Leisure"
    },
    "specNote": "Race-trim figures are carried over from the leisure version and are still being checked by the yard.",
+   "video": {
+    "poster": "assets/models/vc35/film.jpg",
+    "src": "assets/models/vc35/film.mp4"
+   },
    "gallery": [
     "assets/models/vc35/04.jpg",
     "assets/models/vc35/05.jpg",

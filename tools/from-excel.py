@@ -117,6 +117,11 @@ EDITORIAL = [
      ["f2-xtreme", "f1-xtreme", "ccx"], {"racing": "Racing", "leisure": "Leisure"}),
 ]
 
+# Films, cut by tools/prep-video.py. Played muted on hover, so no audio.
+VIDEOS = {
+    "vc35": {"poster": A + "models/vc35/film.jpg", "src": A + "models/vc35/film.mp4"},
+}
+
 # ------------------------------------------------------------------ mapping
 UNITS = {"Lengte": " m", "Breedte": " m", "Gewicht romp": " kg",
          "Totaal gewicht": " kg", "Brandstoftank": " L", "Snelheid": " km/h"}
@@ -352,6 +357,8 @@ def build():
             m["isNew"] = True
         if imagery == "render":
             m["render"] = True
+        if slug in VIDEOS:
+            m["video"] = VIDEOS[slug]
         if gallery:
             m["gallery"] = [A + g for g in gallery]
         models.append(m)
