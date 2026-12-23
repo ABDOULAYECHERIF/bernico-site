@@ -6,7 +6,7 @@
  "_omitted": "Fields the workbook marks 'Te bevestigen' or 'Ontbreekt' are left off the pages rather than published as fact. That is mainly CE category (all models), and construction / ballast on the RIBs. The values exist in the workbook and can be switched on once the yard signs them off.",
  "_units": "Metres, kilograms, litres and km/h, exactly as the workbook states them. Nothing is converted.",
  "_copy": "Taglines and intros are the client's own website text from the workbook, split at the first sentence. A French translation of every field exists in the workbook and is not used yet.",
- "_photos": "img.placeholder:true means the photography is a stand-in from the original project, not this boat. Real client photography exists only for F1 Xtreme, Leverage 43 and RX10.",
+ "_photos": "img.placeholder:true means the photography is a stand-in from the original project, not this boat. render:true means CGI of this boat, and the page says so. Client photographs exist for F1 Xtreme, Leverage 43, RX10, VC35 and FTX27; renders for F2 Xtreme and RXP14. tools/prep-photos.py lists the originals.",
  "_rights": "assets/models/43-leverage/04.jpg came from a Facebook export in the client Drive; a sibling frame from the same shoot carried a visible (c) Raffaello Bastiani watermark and was quarantined. Clear rights before publishing.",
  "models": [
   {
@@ -332,16 +332,17 @@
    },
    "provisional": false,
    "img": {
-    "hero": "assets/preview.jpg",
-    "stick": "assets/rev-int-1.jpg",
-    "plate": "assets/charter-big.jpg",
-    "placeholder": true
+    "hero": "assets/models/rxp14/01.jpg",
+    "stick": "assets/models/rxp14/01.jpg",
+    "plate": null,
+    "placeholder": false
    },
    "related": [
     "rxp13",
     "rxp11",
     "rx10"
-   ]
+   ],
+   "render": true
   },
   {
    "slug": "rxp13",
@@ -598,9 +599,9 @@
    },
    "provisional": false,
    "img": {
-    "hero": "assets/models/rx10/05.jpg",
-    "stick": "assets/models/rx10/01.jpg",
-    "plate": "assets/models/rx10/03.jpg",
+    "hero": "assets/models/rx10/13.jpg",
+    "stick": "assets/models/rx10/17.jpg",
+    "plate": "assets/models/rx10/14.jpg",
     "placeholder": false
    },
    "related": [
@@ -609,12 +610,16 @@
     "rx8"
    ],
    "gallery": [
-    "assets/models/rx10/02.jpg",
-    "assets/models/rx10/04.jpg",
-    "assets/models/rx10/06.jpg",
+    "assets/models/rx10/15.jpg",
+    "assets/models/rx10/16.jpg",
+    "assets/models/rx10/17.jpg",
+    "assets/models/rx10/18.jpg",
+    "assets/models/rx10/01.jpg",
     "assets/models/rx10/07.jpg",
+    "assets/models/rx10/10.jpg",
     "assets/models/rx10/08.jpg",
-    "assets/models/rx10/11.jpg"
+    "assets/models/rx10/05.jpg",
+    "assets/models/rx10/03.jpg"
    ]
   },
   {
@@ -1082,10 +1087,10 @@
    },
    "provisional": false,
    "img": {
-    "hero": "assets/b5.jpg",
-    "stick": "assets/rev-int-2.jpg",
-    "plate": "assets/b4.jpg",
-    "placeholder": true
+    "hero": "assets/models/vc35/06.jpg",
+    "stick": "assets/models/vc35/02.jpg",
+    "plate": "assets/models/vc35/03.jpg",
+    "placeholder": false
    },
    "related": [
     "leverage-43",
@@ -1096,7 +1101,14 @@
     "racing": "Racing",
     "leisure": "Leisure"
    },
-   "specNote": "Race-trim figures are carried over from the leisure version and are still being checked by the yard."
+   "specNote": "Race-trim figures are carried over from the leisure version and are still being checked by the yard.",
+   "gallery": [
+    "assets/models/vc35/04.jpg",
+    "assets/models/vc35/05.jpg",
+    "assets/models/vc35/01.jpg",
+    "assets/models/vc35/07.jpg",
+    "assets/models/vc35/08.jpg"
+   ]
   },
   {
    "slug": "ftx27",
@@ -1213,10 +1225,10 @@
    },
    "provisional": false,
    "img": {
-    "hero": "assets/b6.jpg",
-    "stick": "assets/design.jpg",
-    "plate": "assets/performance.jpg",
-    "placeholder": true
+    "hero": "assets/models/ftx27/01.jpg",
+    "stick": "assets/models/ftx27/02.jpg",
+    "plate": "assets/models/ftx27/03.jpg",
+    "placeholder": false
    },
    "related": [
     "ftx33",
@@ -1227,7 +1239,15 @@
     "racing": "Racing",
     "leisure": "Leisure"
    },
-   "specNote": "Race-trim figures are carried over from the leisure version and are still being checked by the yard."
+   "specNote": "Race-trim figures are carried over from the leisure version and are still being checked by the yard.",
+   "gallery": [
+    "assets/models/ftx27/04.jpg",
+    "assets/models/ftx27/05.jpg",
+    "assets/models/ftx27/06.jpg",
+    "assets/models/ftx27/07.jpg",
+    "assets/models/ftx27/08.jpg",
+    "assets/models/ftx27/09.jpg"
+   ]
   },
   {
    "slug": "ftx33",
@@ -1471,7 +1491,8 @@
     "assets/models/f1-xtreme/07.jpg",
     "assets/models/f1-xtreme/09.jpg",
     "assets/models/f1-xtreme/11.jpg",
-    "assets/models/f1-xtreme/14.jpg"
+    "assets/models/f1-xtreme/14.jpg",
+    "assets/models/f1-xtreme/16.jpg"
    ]
   },
   {
@@ -1690,10 +1711,10 @@
    },
    "provisional": false,
    "img": {
-    "hero": "assets/aa.jpg",
-    "stick": "assets/performance.jpg",
-    "plate": "assets/b3.jpg",
-    "placeholder": true
+    "hero": "assets/models/f2-xtreme/01.jpg",
+    "stick": "assets/models/f2-xtreme/02.jpg",
+    "plate": "assets/models/f2-xtreme/03.jpg",
+    "placeholder": false
    },
    "related": [
     "f3-xtreme",
@@ -1704,7 +1725,13 @@
     "racing": "F2 Xtreme",
     "leisure": "F2 Xtreme S"
    },
-   "specNote": "Race-trim figures are carried over from the leisure version and are still being checked by the yard."
+   "specNote": "Race-trim figures are carried over from the leisure version and are still being checked by the yard.",
+   "render": true,
+   "gallery": [
+    "assets/models/f2-xtreme/04.jpg",
+    "assets/models/f2-xtreme/05.jpg",
+    "assets/models/f2-xtreme/06.jpg"
+   ]
   },
   {
    "slug": "f3-xtreme",

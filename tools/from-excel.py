@@ -30,7 +30,10 @@ BOOK = sys.argv[1] if len(sys.argv) > 1 else r"D:\Bernico_modellen_en_details_v5
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models.json")
 
 # ---------------------------------------------------------------- editorial
-# slug: (display name, leisure tab, racing tab, families, images, gallery, related)
+# slug: (display name, leisure tab, racing tab, families, images, imagery, gallery, related, trims)
+#   images   hero, sticky feature, plate. A None plate leaves that section out.
+#   imagery  True = stand-in, not this boat; "render" = CGI of this boat; False = real photographs.
+#            tools/prep-photos.py records which client original each frame came from.
 A = "assets/"
 EDITORIAL = [
     ("leverage-43", "Leverage 43", "Leverage 43", "Leverage 43 Racing", ["racing", "rigid"],
@@ -43,7 +46,7 @@ EDITORIAL = [
      ["leverage-43", "rxp14", "vc35"], None),
 
     ("rxp14", "RXP14", "RXP14", None, ["rib"],
-     ("preview.jpg", "rev-int-1.jpg", "charter-big.jpg"), True, [],
+     ("models/rxp14/01.jpg", "models/rxp14/01.jpg", None), "render", [],
      ["rxp13", "rxp11", "rx10"], None),
 
     ("rxp13", "RXP13", "RXP13", None, ["rib"],
@@ -55,9 +58,10 @@ EDITORIAL = [
      ["rxp13", "rx10", "rx9"], None),
 
     ("rx10", "RX10", "RX10", None, ["rib"],
-     ("models/rx10/05.jpg", "models/rx10/01.jpg", "models/rx10/03.jpg"), False,
-     ["models/rx10/02.jpg", "models/rx10/04.jpg", "models/rx10/06.jpg",
-      "models/rx10/07.jpg", "models/rx10/08.jpg", "models/rx10/11.jpg"],
+     ("models/rx10/13.jpg", "models/rx10/17.jpg", "models/rx10/14.jpg"), False,
+     ["models/rx10/15.jpg", "models/rx10/16.jpg", "models/rx10/17.jpg", "models/rx10/18.jpg",
+      "models/rx10/01.jpg", "models/rx10/07.jpg", "models/rx10/10.jpg", "models/rx10/08.jpg",
+      "models/rx10/05.jpg", "models/rx10/03.jpg"],
      ["rx9", "rxp11", "rx8"], None),
 
     ("rx9", "RX9", "RX9", None, ["rib"],
@@ -77,11 +81,15 @@ EDITORIAL = [
      ["rx7-6", "rx8", "rx9"], None),
 
     ("vc35", "VC35", "VC35", "VC35 Racing", ["racing", "rigid"],
-     ("b5.jpg", "rev-int-2.jpg", "b4.jpg"), True, [],
+     ("models/vc35/06.jpg", "models/vc35/02.jpg", "models/vc35/03.jpg"), False,
+     ["models/vc35/04.jpg", "models/vc35/05.jpg", "models/vc35/01.jpg",
+      "models/vc35/07.jpg", "models/vc35/08.jpg"],
      ["leverage-43", "ftx27", "f1-xtreme"], {"racing": "Racing", "leisure": "Leisure"}),
 
     ("ftx27", "FTX27", "FTX27", "FTX27 Racing", ["racing", "rigid"],
-     ("b6.jpg", "design.jpg", "performance.jpg"), True, [],
+     ("models/ftx27/01.jpg", "models/ftx27/02.jpg", "models/ftx27/03.jpg"), False,
+     ["models/ftx27/04.jpg", "models/ftx27/05.jpg", "models/ftx27/06.jpg",
+      "models/ftx27/07.jpg", "models/ftx27/08.jpg", "models/ftx27/09.jpg"],
      ["ftx33", "f1-xtreme", "vc35"], {"racing": "Racing", "leisure": "Leisure"}),
 
     ("ftx33", "FTX33", None, "FTX33 Racing", ["racing"],
@@ -91,7 +99,8 @@ EDITORIAL = [
     ("f1-xtreme", "F1 Xtreme", "F1 Xtreme S", "F1 Xtreme Racing", ["racing", "rigid"],
      ("models/f1-xtreme/13.jpg", "models/f1-xtreme/01.jpg", "models/f1-xtreme/06.jpg"), False,
      ["models/f1-xtreme/02.jpg", "models/f1-xtreme/04.jpg", "models/f1-xtreme/07.jpg",
-      "models/f1-xtreme/09.jpg", "models/f1-xtreme/11.jpg", "models/f1-xtreme/14.jpg"],
+      "models/f1-xtreme/09.jpg", "models/f1-xtreme/11.jpg", "models/f1-xtreme/14.jpg",
+      "models/f1-xtreme/16.jpg"],
      ["ccx", "f2-xtreme", "ftx27"], {"racing": "F1 Xtreme", "leisure": "F1 Xtreme S"}),
 
     ("ccx", "CCX", "CCX", None, ["rigid"],
@@ -99,7 +108,8 @@ EDITORIAL = [
      ["f1-xtreme", "rx8", "f2-xtreme"], None),
 
     ("f2-xtreme", "F2 Xtreme", "F2 Xtreme S", "F2 Xtreme Racing", ["racing", "rigid"],
-     ("aa.jpg", "performance.jpg", "b3.jpg"), True, [],
+     ("models/f2-xtreme/01.jpg", "models/f2-xtreme/02.jpg", "models/f2-xtreme/03.jpg"), "render",
+     ["models/f2-xtreme/04.jpg", "models/f2-xtreme/05.jpg", "models/f2-xtreme/06.jpg"],
      ["f3-xtreme", "f1-xtreme", "ftx27"], {"racing": "F2 Xtreme", "leisure": "F2 Xtreme S"}),
 
     ("f3-xtreme", "F3 Xtreme", "F3 Xtreme", "F3 Xtreme Racing", ["racing", "rigid"],
@@ -239,7 +249,7 @@ def kicker(families):
 def build():
     tabs = read_book(BOOK)
     models = []
-    for (slug, name, lt, rt, families, imgs, placeholder, gallery, related, trims) in EDITORIAL:
+    for (slug, name, lt, rt, families, imgs, imagery, gallery, related, trims) in EDITORIAL:
         leisure = tabs.get(lt) if lt else None
         racing = tabs.get(rt) if rt else None
         if leisure is None and racing is None:
@@ -329,8 +339,8 @@ def build():
             "img": {
                 "hero": A + imgs[0],
                 "stick": A + imgs[1],
-                "plate": A + imgs[2],
-                "placeholder": placeholder,
+                "plate": A + imgs[2] if imgs[2] else None,
+                "placeholder": imagery is True,
             },
             "related": related,
         }
@@ -340,6 +350,8 @@ def build():
             m["specNote"] = " ".join(notes)
         if is_new:
             m["isNew"] = True
+        if imagery == "render":
+            m["render"] = True
         if gallery:
             m["gallery"] = [A + g for g in gallery]
         models.append(m)
@@ -367,8 +379,9 @@ def build():
                  "split at the first sentence. A French translation of every field exists in "
                  "the workbook and is not used yet.",
         "_photos": "img.placeholder:true means the photography is a stand-in from the original "
-                   "project, not this boat. Real client photography exists only for F1 Xtreme, "
-                   "Leverage 43 and RX10.",
+                   "project, not this boat. render:true means CGI of this boat, and the page says so. "
+                   "Client photographs exist for F1 Xtreme, Leverage 43, RX10, VC35 and FTX27; "
+                   "renders for F2 Xtreme and RXP14. tools/prep-photos.py lists the originals.",
         "_rights": "assets/models/43-leverage/04.jpg came from a Facebook export in the client "
                    "Drive; a sibling frame from the same shoot carried a visible (c) Raffaello "
                    "Bastiani watermark and was quarantined. Clear rights before publishing.",

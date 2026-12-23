@@ -156,7 +156,7 @@ function gallery(m) {
     <div class="bh">
       <div>
         <div class="t-lbl bh__lbl" data-r="fade">Gallery</div>
-        <h2 class="t-h2 bh__t" data-r style="--i:1">Aboard the ${esc(m.name)}</h2>
+        <h2 class="t-h2 bh__t" data-r style="--i:1">${m.render ? `The ${esc(m.name)} in detail` : `Aboard the ${esc(m.name)}`}</h2>
       </div>
       <div class="rail__ctl" data-r style="--i:2">
 ${ARROWS}
@@ -235,6 +235,18 @@ ${cards}
     </div>
   </div>
 </section>`;
+}
+
+/* One full-width frame. Left out where the yard has sent only one image, so
+ * the hero is not simply repeated. */
+function plate(m) {
+  if (!m.img.plate) return "";
+  return `
+<!-- Plate -->
+<section class="plate px-wrap">
+  <img class="px" data-px="0.16" src="${m.img.plate}" alt="Bernico ${esc(m.name)}">
+</section>
+`;
 }
 
 function filmSection(m) {
@@ -348,12 +360,7 @@ ${facts}
 </section>
 
 ${introSection(m)}
-${statusNote(m)}${featureSection(m)}${filmSection(m)}${gallery(m)}
-<!-- Plate -->
-<section class="plate px-wrap">
-  <img class="px" data-px="0.16" src="${m.img.plate}" alt="Bernico ${esc(m.name)}">
-</section>
-
+${statusNote(m)}${featureSection(m)}${filmSection(m)}${gallery(m)}${plate(m)}
 ${specSection(m)}
 ${optionsSection(m)}
 ${related(m)}

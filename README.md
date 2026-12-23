@@ -171,6 +171,7 @@ comment lines that become the page title and meta description.
 | `pending` | name known, nothing else — a short page instead of invented copy |
 | `comingSoon` | "Coming soon" badge, no spec table, "Register your interest" CTA |
 | `render` | the page says the imagery is CGI, not a delivered boat |
+| `img.plate` = null | no full-width plate, for a model with a single image |
 | `legacy` | "Legacy" badge and a kept-for-owners CTA. Nothing uses it now — no model in the current range is out of production. |
 | `gallery` | extra photographs, shown as a drag rail |
 | `img.placeholder` | the page says the photography is a stand-in |
@@ -188,27 +189,28 @@ the leisure version, and RX9's unknown top speed).
 
 ## Photography
 
-Real client photography exists for **three models only**:
+Client imagery, from the Drive folder "Boat Images" (pulled 23 December 2026):
 
-| Model | Folder | Shots |
+| Model | Folder | Published frames |
 |---|---|---|
-| F1 Xtreme | `assets/models/f1-xtreme/` | 15 |
-| Leverage 43 | `assets/models/43-leverage/` | 4 |
-| RX10 | `assets/models/rx10/` | 12 |
+| F1 Xtreme | `assets/models/f1-xtreme/` | 16 photographs |
+| Leverage 43 | `assets/models/43-leverage/` | 4 photographs |
+| RX10 | `assets/models/rx10/` | 18 photographs |
+| VC35 | `assets/models/vc35/` | 8 photographs |
+| FTX27 | `assets/models/ftx27/` | 9 photographs, details only — no frame shows the whole boat |
+| F2 Xtreme | `assets/models/f2-xtreme/` | 6 frames from 4 renders |
+| RXP14 | `assets/models/rxp14/` | 1 render |
 
-Every other model uses a stand-in from the original project, and its page says so.
-Those are flagged `img.placeholder: true` in `models.json` — clear the flag when real
-photography replaces them.
+The two render-only models carry `render: true` and their pages say so. The other ten
+models still use a stand-in from the original project, and say that too. Both come from
+the *imagery* column of the editorial table in `tools/from-excel.py`.
 
-**The RX10 set is entirely detail work** — cockpit, throttles, seating, hardtop,
-fuel filler. There is no exterior or on-water frame in it, which matters because the
-first home-page slide is meant to be an RX10 *start picture*. It currently uses the
-most cinematic frame available (`05.jpg`, the helm). A wide exterior shot would be
-better and is worth asking for.
+`tools/prep-photos.py` cuts the newer frames from the originals and is the record of
+which original each one came from. The originals sit in `_originals/`, which is
+git-ignored and not deployed.
 
-The originals were 8–15 MB each (145 MB for the folder). They were resized to 2400 px
-at quality 82 — 4 MB for the folder — and the originals moved to `_originals/rx10/`,
-which is git-ignored and not deployed.
+**Not used on purpose:** the RX10 folder also holds a second RIB with orange-striped
+engines and no model name on it (`IMG_7001`–`7009`). Ask the yard which model it is.
 
 **Rights:** `assets/models/43-leverage/04.jpg` came from a Facebook export in the
 client Drive. A sibling frame from the same shoot carried a visible
