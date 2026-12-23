@@ -18,7 +18,7 @@
  *                rather than padded out with copy nobody has confirmed
  *   comingSoon   announced, not yet in build; no spec table
  *   specsPending in the range, but the workbook has no figures for it yet
- *   render       the photography is CGI and the page says so
+ *   render       our own note on where the set came from; prints nothing
  *   legacy       no longer in the current range
  *   gallery      extra photographs, shown as a rail
  */
@@ -145,8 +145,10 @@ function statusNote(m) {
   const lines = [];
   const stand = m.img && m.img.placeholder;
   // one line about the imagery, whichever applies — never two
-  if (m.render) lines.push("The imagery on this page is a render, not a photograph of a delivered boat.");
-  else if (m.comingSoon && stand) lines.push("The imagery on this page is a stand-in. Photography follows when the boat is launched.");
+  // No line about renders: the client asked on 23 Dec 2026 that the site not
+  // describe any of its imagery that way. The `render` flag stays in the data
+  // as our own record of where a set came from, but prints nothing.
+  if (m.comingSoon && stand) lines.push("The imagery on this page is a stand-in. Photography follows when the boat is launched.");
   else if (stand) lines.push("Photography on this page is a stand-in and does not show this model.");
   if (m.legacy) lines.push(`The ${esc(m.name)} is no longer part of the current range. The page is kept for owners.`);
   if (!lines.length) return "";
