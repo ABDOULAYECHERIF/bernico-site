@@ -42,7 +42,7 @@ EDITORIAL = [
      ["leverage-43-quad", "vc35", "ftx27"], {"racing": "Racing", "leisure": "Leisure"}),
 
     ("leverage-43-quad", "Leverage 43 Quad", "Leverage 43 Quad", None, ["rigid"],
-     ("next-1.jpg", "design.jpg", "b4.jpg"), True, [],
+     ("models/43-leverage/02.jpg", "models/43-leverage/03.jpg", "b4.jpg"), True, [],
      ["leverage-43", "rxp14", "vc35"], None),
 
     ("rxp14", "RXP14", "RXP14", None, ["rib"],
@@ -50,11 +50,11 @@ EDITORIAL = [
      ["rxp13", "rxp11", "rx10"], None),
 
     ("rxp13", "RXP13", "RXP13", None, ["rib"],
-     ("b1.jpg", "rev-int-2.jpg", "ticket-hero.jpg"), True, [],
+     ("b1.jpg", "models/rx10/11.jpg", "models/rx10/14.jpg"), True, [],
      ["rxp14", "rxp11", "rx10"], None),
 
     ("rxp11", "RXP11", "RXP11", None, ["rib"],
-     ("ticket-hero.jpg", "b2.jpg", "preview.jpg"), True, [],
+     ("models/rx10/15.jpg", "b2.jpg", "preview.jpg"), True, [],
      ["rxp13", "rx10", "rx9"], None),
 
     ("rx10", "RX10", "RX10", None, ["rib"],
@@ -65,19 +65,19 @@ EDITORIAL = [
      ["rx9", "rxp11", "rx8"], None),
 
     ("rx9", "RX9", "RX9", None, ["rib"],
-     ("xPvy2.jpg", "adv-2.jpg", "b1.jpg"), True, [],
+     ("models/rx10/13.jpg", "adv-2.jpg", "b1.jpg"), True, [],
      ["rx10", "rx8", "rxp11"], None),
 
     ("rx8", "RX8", "RX8", None, ["rib"],
-     ("adv-3.jpg", "b2.jpg", "xPvy2.jpg"), True, [],
+     ("adv-3.jpg", "b2.jpg", "models/rx10/18.jpg"), True, [],
      ["rx9", "rx7", "rx7-6"], None),
 
     ("rx7-6", "RX7,6", "RX7,6", None, ["rib"],
-     ("charter-big.jpg", "boat-top.png", "preview.jpg"), True, [],
+     ("models/rx10/16.jpg", "models/rx10/03.jpg", "preview.jpg"), True, [],
      ["rx7", "rx8", "rx9"], None),
 
     ("rx7", "RX7", "RX7", None, ["rib"],
-     ("r7-hero.jpg", "r7-topview.png", "ticket-hero.jpg"), True, [],
+     ("r7-hero.jpg", "r7-topview.png", "models/rx10/14.jpg"), True, [],
      ["rx7-6", "rx8", "rx9"], None),
 
     ("vc35", "VC35", "VC35", "VC35 Racing", ["racing", "rigid"],
@@ -93,7 +93,7 @@ EDITORIAL = [
      ["ftx33", "f1-xtreme", "vc35"], {"racing": "Racing", "leisure": "Leisure"}),
 
     ("ftx33", "FTX33", None, "FTX33 Racing", ["racing"],
-     ("b7.png", "aa.jpg", "b5.jpg"), True, [],
+     ("b7.png", "models/vc35/06.jpg", "b5.jpg"), True, [],
      ["ftx27", "f1-xtreme", "vc35"], None),
 
     ("f1-xtreme", "F1 Xtreme", "F1 Xtreme S", "F1 Xtreme Racing", ["racing", "rigid"],
@@ -104,7 +104,7 @@ EDITORIAL = [
      ["ccx", "f2-xtreme", "ftx27"], {"racing": "F1 Xtreme", "leisure": "F1 Xtreme S"}),
 
     ("ccx", "CCX", "CCX", None, ["rigid"],
-     ("next-side-2.jpg", "rev-int-1.jpg", "next-2.jpg"), True, [],
+     ("models/f1-xtreme/14.jpg", "models/f1-xtreme/06.jpg", "models/f1-xtreme/13.jpg"), True, [],
      ["f1-xtreme", "rx8", "f2-xtreme"], None),
 
     ("f2-xtreme", "F2 Xtreme", "F2 Xtreme S", "F2 Xtreme Racing", ["racing", "rigid"],
@@ -113,7 +113,7 @@ EDITORIAL = [
      ["f3-xtreme", "f1-xtreme", "ftx27"], {"racing": "F2 Xtreme", "leisure": "F2 Xtreme S"}),
 
     ("f3-xtreme", "F3 Xtreme", "F3 Xtreme", "F3 Xtreme Racing", ["racing", "rigid"],
-     ("b3.jpg", "next-3.jpg", "b8.jpg"), True, [],
+     ("b3.jpg", "models/f2-xtreme/02.jpg", "b8.jpg"), True, [],
      ["f2-xtreme", "f1-xtreme", "ccx"], {"racing": "Racing", "leisure": "Leisure"}),
 ]
 

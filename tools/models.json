@@ -241,8 +241,8 @@
    },
    "provisional": false,
    "img": {
-    "hero": "assets/next-1.jpg",
-    "stick": "assets/design.jpg",
+    "hero": "assets/models/43-leverage/02.jpg",
+    "stick": "assets/models/43-leverage/03.jpg",
     "plate": "assets/b4.jpg",
     "placeholder": true
    },
@@ -462,8 +462,8 @@
    "provisional": false,
    "img": {
     "hero": "assets/b1.jpg",
-    "stick": "assets/rev-int-2.jpg",
-    "plate": "assets/ticket-hero.jpg",
+    "stick": "assets/models/rx10/11.jpg",
+    "plate": "assets/models/rx10/14.jpg",
     "placeholder": true
    },
    "related": [
@@ -550,7 +550,7 @@
    },
    "provisional": false,
    "img": {
-    "hero": "assets/ticket-hero.jpg",
+    "hero": "assets/models/rx10/15.jpg",
     "stick": "assets/b2.jpg",
     "plate": "assets/preview.jpg",
     "placeholder": true
@@ -723,7 +723,7 @@
    },
    "provisional": false,
    "img": {
-    "hero": "assets/xPvy2.jpg",
+    "hero": "assets/models/rx10/13.jpg",
     "stick": "assets/adv-2.jpg",
     "plate": "assets/b1.jpg",
     "placeholder": true
@@ -812,7 +812,7 @@
    "img": {
     "hero": "assets/adv-3.jpg",
     "stick": "assets/b2.jpg",
-    "plate": "assets/xPvy2.jpg",
+    "plate": "assets/models/rx10/18.jpg",
     "placeholder": true
    },
    "related": [
@@ -897,8 +897,8 @@
    },
    "provisional": false,
    "img": {
-    "hero": "assets/charter-big.jpg",
-    "stick": "assets/boat-top.png",
+    "hero": "assets/models/rx10/16.jpg",
+    "stick": "assets/models/rx10/03.jpg",
     "plate": "assets/preview.jpg",
     "placeholder": true
    },
@@ -986,7 +986,7 @@
    "img": {
     "hero": "assets/r7-hero.jpg",
     "stick": "assets/r7-topview.png",
-    "plate": "assets/ticket-hero.jpg",
+    "plate": "assets/models/rx10/14.jpg",
     "placeholder": true
    },
    "related": [
@@ -1364,7 +1364,7 @@
    "provisional": false,
    "img": {
     "hero": "assets/b7.png",
-    "stick": "assets/aa.jpg",
+    "stick": "assets/models/vc35/06.jpg",
     "plate": "assets/b5.jpg",
     "placeholder": true
    },
@@ -1616,9 +1616,9 @@
    },
    "provisional": false,
    "img": {
-    "hero": "assets/next-side-2.jpg",
-    "stick": "assets/rev-int-1.jpg",
-    "plate": "assets/next-2.jpg",
+    "hero": "assets/models/f1-xtreme/14.jpg",
+    "stick": "assets/models/f1-xtreme/06.jpg",
+    "plate": "assets/models/f1-xtreme/13.jpg",
     "placeholder": true
    },
    "related": [
@@ -1896,7 +1896,7 @@
    "provisional": false,
    "img": {
     "hero": "assets/b3.jpg",
-    "stick": "assets/next-3.jpg",
+    "stick": "assets/models/f2-xtreme/02.jpg",
     "plate": "assets/b8.jpg",
     "placeholder": true
    },
