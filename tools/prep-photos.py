@@ -50,6 +50,24 @@ JOBS = [
 
     ("f1-xtreme/16.jpg", "F1 Xtreme/IMG_5656.jpg", (900, 3150)),
 
+    # B52 — CGI, not photographs, and the page says so. 01 is the frame Nico
+    # named "start page", which also runs as slide 2 of the home cover.
+    # IMG_0864.jpeg is left out: a different wrap on a lower-resolution render,
+    # it does not sit with the rest.
+    ("b52/01.jpg", "B52/start page .JPG", None),
+    # The same frame cropped for the home cover, where slides 1 and 3 are
+    # tight on the boat and the wide establishing shot would not sit with them.
+    ("b52/cover.jpg", "B52/start page .JPG", (90, 293, 1990, 1362)),
+    ("b52/02.jpg", "B52/202329bd-9bab-4868-b75e-5ab0d6822ff5.jpeg", None),
+    ("b52/03.jpg", "B52/bf62fd4c-0086-4691-af95-8876ce43920c.jpeg", None),
+    ("b52/04.jpg", "B52/4af1e461-aa35-41e0-bec0-9e2a325bbe11.jpeg", None),
+    ("b52/05.jpg", "B52/fd5fa226-c4d3-404b-9828-9e4494b09a76.jpeg", None),
+    ("b52/06.jpg", "B52/6ceb995b-7e20-40a6-a3e3-a612fbed7b21.jpeg", None),
+    ("b52/07.jpg", "B52/36c1961a-124d-4a1c-84cb-9a7a86968718.jpeg", None),
+    ("b52/08.jpg", "B52/b808086c-43bd-45c8-ad39-4f553132b6c1.jpeg", None),
+    ("b52/09.jpg", "B52/c5764f8d-f6c6-4339-86ea-e64484eff161.jpeg", None),
+    ("b52/10.jpg", "B52/8a95587b-68d3-4947-88a0-0e5adfeee45a.jpeg", None),
+
     ("f2-xtreme/03.jpg", "F2 Xtreme/F2_DRIESSEN_2025.34.png", None),
     ("f2-xtreme/05.jpg", "F2 Xtreme/F2_DRIESSEN_2025.36.png", None),
     ("f2-xtreme/06.jpg", "F2 Xtreme/F2_DRIESSEN_2025.35.png", None),
@@ -67,8 +85,10 @@ def save(im, rel):
 def photo(job):
     rel, src, crop = job
     im = ImageOps.exif_transpose(Image.open(os.path.join(SRC, src))).convert("RGB")
-    if crop:
-        im = im.crop((0, crop[0], im.width, crop[1]))
+    if crop and len(crop) == 2:
+        im = im.crop((0, crop[0], im.width, crop[1]))      # a band: top, bottom
+    elif crop:
+        im = im.crop(crop)                                  # a box: l, t, r, b
     save(im, rel)
 
 

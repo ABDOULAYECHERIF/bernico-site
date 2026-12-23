@@ -37,13 +37,15 @@ From **`Bernico_modellen_en_details_v5.xlsx`**, sent by Bernico on 22 December 2
 built by them from Nico's own `Bernico_modellen_website_v8.xlsx`. It supersedes every
 earlier list, including the one Nico wrote out in November.
 
-**17 hulls, 17 pages.**
+**18 hulls, 18 pages.**
 
 | | Models |
 |---|---|
 | **Racing (7)** | Leverage 43 · FTX33 *(new)* · VC35 · FTX27 · F1 Xtreme · F2 Xtreme · F3 Xtreme |
 | **Leisure — rigid (8)** | Leverage 43 · Leverage 43 Quad · VC35 · FTX27 · F1 Xtreme S · CCX · F2 Xtreme S · F3 Xtreme |
-| **Leisure — RIB (8)** | RXP14 · RXP13 · RXP11 · RX10 · RX9 · RX8 · RX7,6 · RX7 |
+| **Leisure — RIB (9)** | B52 · RXP14 · RXP13 · RXP11 · RX10 · RX9 · RX8 · RX7,6 · RX7 |
+
+The **B52 is not in the workbook**. Bernico left it out of v5, but Nico asked for it on the home page, sent 18 renders of it, and confirmed on 23 December 2026 that it is still a model. It is therefore carried in `OFF_BOOK` in `tools/from-excel.py` rather than read from a sheet, and its page shows **Specifications to follow** (`specsPending`) instead of a table — there are no figures for it that anyone has signed off. When the yard sends them, add a B52 tab to the next workbook and delete the `OFF_BOOK` entry.
 
 Six hulls are sold in **both trims** and have one page with a spec toggle. This is no
 longer an inference — the workbook carries a separate racing tab for each:

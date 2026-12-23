@@ -17,6 +17,7 @@
  *   pending      we have the name and nothing else yet — the page stays short
  *                rather than padded out with copy nobody has confirmed
  *   comingSoon   announced, not yet in build; no spec table
+ *   specsPending in the range, but the workbook has no figures for it yet
  *   render       the photography is CGI and the page says so
  *   legacy       no longer in the current range
  *   gallery      extra photographs, shown as a rail
@@ -67,6 +68,24 @@ ${specRows(rows.slice(half))}
 function specSection(m) {
   // A boat that is not in build yet has no figures to publish. An all-dashes
   // table would only look like an oversight.
+  // In the range and selling, but absent from the yard's spec workbook, so
+  // there are no figures we can stand behind yet. Say that plainly rather
+  // than print a table of dashes.
+  if (m.specsPending) {
+    return `<!-- Specifications -->
+<section class="sec sec--dark" id="specs">
+  <div class="wrap wrap--tight" style="text-align:center">
+    <div class="t-lbl bh__lbl" data-r="fade">Technical</div>
+    <h2 class="t-h2 mt2" data-r style="--i:1">Specifications to follow</h2>
+    <p class="t-body mt3" data-r style="--i:2;margin-inline:auto">
+      The figures for the ${esc(m.name)} are being confirmed with the yard and will be
+      published here. Ask us in the meantime and we will send them to you directly.
+    </p>
+    <div class="mt4" data-r style="--i:3"><a class="b b--light" href="contact.html">Ask for the specification</a></div>
+  </div>
+</section>`;
+  }
+
   if (m.comingSoon) {
     return `<!-- Specifications -->
 <section class="sec sec--dark" id="specs">
